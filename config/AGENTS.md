@@ -34,6 +34,7 @@ Depends on the project. Infer which kind from the repo (published package, `"pri
 - Commit messages follow the repo's existing style (check `git log`).
 - Write commit messages, PRs, and anything posted on GitHub (comments, reviews) in English.
 - No AI attribution anywhere: no `Co-Authored-By` AI trailers, no "Generated with ..." lines in commits or PRs.
+- In a public repo, never put private things (code, docs, design notes, commit messages, tests): my personal preferences, tastes or content choices, personal data, real accounts. Write them in a neutral, generic form or keep them out; history is hard to erase. Check the repo's visibility (`gh repo view --json visibility`) before writing anything personal; private repos are fine.
 
 ## Repositories
 Local clones live directly under `/workspace` (`/workspace/<repo-name>`).
