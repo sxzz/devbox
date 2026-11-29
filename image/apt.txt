@@ -1,13 +1,11 @@
-# Extra Debian packages on top of the paseo base image. Only what links against
-# system libraries or isn't in the mise registry; other CLIs go in mise.toml,
-# since Debian stable keeps them at the versions frozen at its release.
+# System packages; other CLIs go in mise.toml.
 build-essential
 ffmpeg
+fonts-noto-cjk
 fish
 htop
 python3
 unzip
-# Runtime libraries missing from the base image for Playwright Chromium.
 libatk1.0-0
 libatk-bridge2.0-0
 libatspi2.0-0
