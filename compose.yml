@@ -43,7 +43,7 @@ services:
       - ${TAILSCALE_IP:?}:6901:6901
 
   browser:
-    image: lscr.io/linuxserver/chromium@sha256:f2d4b8b284918d8d65e10921e2fc84c57fd7edbc15345ddb3c024f0949f0031c
+    image: lscr.io/linuxserver/chromium@sha256:03e51eb010a4c3ff93ae0440c5b5d22ff5ae0a3c2898e292cf4d0bcd1ef9088e
     container_name: devbox-browser
     restart: unless-stopped
     shm_size: 1gb

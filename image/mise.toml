@@ -1,17 +1,23 @@
 # Toolchain for agents. Always latest: scripts/rebuild reinstalls on every run,
 # and older toolchains stay reachable through scripts/rollback.
 [tools]
+node = "latest"
 agent-browser = "latest"
 gh = "latest"
 # Google Workspace CLI (`gog`); not in the mise registry.
 "github:openclaw/gogcli" = "latest"
 bun = "latest"
 pnpm = "latest"
+vercel = "latest"
+wrangler = "latest"
+# Cloudflare CLI; the mise registry's `cf` is Cloud Foundry.
+"npm:cf" = "latest"
 "npm:@anthropic-ai/claude-code" = "latest"
 "npm:@openai/codex" = "latest"
 "npm:@earendil-works/pi-coding-agent" = "latest"
 grok = "latest"
 "npm:@playwright/mcp" = "latest"
+"npm:tokens-cli" = "latest"
 
 [settings]
 minimum_release_age = "0"
