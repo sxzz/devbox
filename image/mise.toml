@@ -12,6 +12,10 @@ pnpm = "latest"
 "npm:@earendil-works/pi-coding-agent" = "latest"
 grok = "latest"
 "npm:@playwright/mcp" = "latest"
+btop = "latest"
+dua = "latest"
+jq = "latest"
+ripgrep = "latest"
 
 [settings]
 minimum_release_age = "0"
