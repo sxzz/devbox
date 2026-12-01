@@ -40,12 +40,6 @@ RUN --mount=type=cache,target=/root/.cache/mise/downloads-cas \
     --mount=type=cache,target=/root/.npm \
     set -eux; \
     mise install; \
-    # mise installs npm tools without lifecycle scripts, but claude-code needs
-    # its postinstall to put the native binary in place.
-    cd "$(mise where npm:@anthropic-ai/claude-code)/lib/node_modules/@anthropic-ai/claude-code"; \
-    node install.cjs; \
-    cd /; \
-    mise reshim; \
     # rm -rf /root/.cache would empty the mounted cache and then fail on the
     # mount point; clear everything around it instead.
     for p in /root/.cache/* /root/.cache/mise/*; do \

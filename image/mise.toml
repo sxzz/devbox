@@ -12,7 +12,7 @@ vercel = "latest"
 wrangler = "latest"
 # Cloudflare CLI; the mise registry's `cf` is Cloud Foundry.
 "npm:cf" = "latest"
-"npm:@anthropic-ai/claude-code" = "latest"
+"npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = ["@anthropic-ai/claude-code"] }
 "npm:@openai/codex" = "latest"
 "npm:@earendil-works/pi-coding-agent" = "latest"
 grok = "latest"
@@ -26,5 +26,5 @@ ripgrep = "latest"
 
 [settings]
 minimum_release_age = "0"
-# Fixed so the Dockerfile knows where npm tools land (see the claude-code step).
+# Use npm directly (node ships npm >= 11.16, which supports `allow_builds`).
 npm.package_manager = "npm"
