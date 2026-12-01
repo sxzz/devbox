@@ -18,6 +18,10 @@ You are running inside the devbox container, launched by Paseo.
 - Google Workspace (Gmail, Calendar, Drive, ...) via the `gog` CLI, signed in to my Google account; see `gog --help`. Sending mail, accepting invites, sharing or deleting files act as me: ask first.
 - Gmail is draft-only: `gog` blocks sending, replying, forwarding and trashing. To send mail, create a draft (`gog gmail drafts create`, or `drafts reply`/`drafts forward`), tell me its subject and recipients, and I send it from Gmail myself. Do not try to work around the block.
 
+## Delegating to Paseo agents
+- When I ask you to orchestrate, delegate, dispatch, or run several agents in parallel, use the `paseo-orchestrate` skill: you stay the main session and give subtasks to Paseo subagents. Don't start it on your own.
+- Skills in the devbox repo's `config/skills/` get installed into each agent's skills directory on start, replacing the copies there; edit the repo copy.
+
 ## Talking to me
 - Reply in the language I write in.
 - Plain, concrete words: what changed, how many, the effect. Use the system's own terms, not invented labels.

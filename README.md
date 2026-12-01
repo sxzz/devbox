@@ -17,6 +17,7 @@ A declaratively maintained development environment for coding agents, built with
 | `config/mcp.json` | MCP servers, merged into `mcpServers` in `~/.claude/.claude.json`, `~/.pi/agent/mcp.json` and `~/.gemini/config/mcp_config.json` |
 | `config/codex.toml` | Managed block written into `~/.codex/config.toml` |
 | `config/grok.toml` | Overwrites `~/.grok/managed_config.toml`, the layer below `~/.grok/config.toml`; also turns off Grok's scan of `~/.claude` |
+| `config/skills/` | Skills, each dir copied on start into `~/.claude/skills`, `~/.agents/skills` and `~/.gemini/config/skills`, replacing the copy there |
 | `config/gitconfig` | Included from `~/.gitconfig`: git defaults for agents and the gh credential helper |
 | `config/claude-settings.json` | Deep-merged into `~/.claude/settings.json`; keys here override existing values |
 | `image/rootfs/usr/local/bin/devbox-activate` | Runs on every container start and syncs `config/` into home |

@@ -13,6 +13,19 @@ install -D -m 644 "$src/AGENTS.md" "$HOME/.gemini/AGENTS.md"
 install -D -m 644 "$src/AGENTS.md" "$HOME/.grok/rules/devbox.md"
 install -D -m 644 "$src/grok.toml" "$HOME/.grok/managed_config.toml"
 
+# Same roots Paseo installs its own skills into: Claude reads ~/.claude/skills,
+# Codex, pi and Grok (its ~/.claude scan is off) ~/.agents/skills, Antigravity
+# ~/.gemini/config/skills.
+# Each managed skill dir is replaced whole; other skills are left alone.
+for root in "$CLAUDE_CONFIG_DIR/skills" "$HOME/.agents/skills" "$HOME/.gemini/config/skills"; do
+  for skill in "$src"/skills/*/; do
+    name="$(basename "$skill")"
+    rm -rf "${root:?}/$name"
+    mkdir -p "$root"
+    cp -R "$skill" "$root/$name"
+  done
+done
+
 # Merge so servers added at runtime survive; Claude also keeps its own state
 # in .claude.json.
 merge_mcp() {
