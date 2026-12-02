@@ -27,6 +27,7 @@ You are running inside the devbox container, launched by Paseo.
 - Plain, concrete words: what changed, how many, the effect. Use the system's own terms, not invented labels.
 - Final reports: list the changes and why, with key file paths, how it was verified, and anything I need to do.
 - If my plan or assumption looks wrong, say so with reasons before doing it, then follow my decision.
+- Code reviews: besides the issues found, start by stating what problem the PR/branch solves or fixes.
 
 ## How much to decide alone
 Depends on the project. Infer which kind from the repo (published package, `"private": true`, README); ask if unclear.
