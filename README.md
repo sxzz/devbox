@@ -3,7 +3,7 @@
 A declaratively maintained development environment for coding agents, built with Docker: a paseo daemon plus a shared Chromium, running on the local OrbStack.
 
 - **The repo holds only declarations**: the image, tool versions, agent config and compose file all live here. Changes take effect after `scripts/rebuild`.
-- **State lives outside the repo**: `$DATA_DIR` (default `~/app/paseo`) holds credentials, the browser profile and, under `paseo-home/workspace`, the projects (`/workspace` inside the container is a symlink to `~/workspace`). Rebuilds don't touch it.
+- **State lives outside the repo**: `$DATA_DIR` (default `~/app/paseo`) holds credentials, the browser profile and, under `paseo-home/workspace`, the projects (`~/workspace` inside the container; `/workspace` is a legacy symlink to it). Rebuilds don't touch it.
 - **Isolation**: the container mounts only directories under `$DATA_DIR`. It does not mount `~/.ssh`, `~/.config/gh` or `docker.sock`. Other services may run on the same Docker daemon, so never give the container Docker access.
 
 ## Layout
@@ -49,7 +49,7 @@ Upgrading: the paseo base image, mise, Rust stable and everything in `image/mise
 
 app.paseo.sh, the mobile app and the desktop app can all connect directly with the address and password above (from inside the tailnet). For devices outside Tailscale, run `scripts/shell paseo daemon pair` to enable the relay, then paste the pairing link.
 
-For everyday chats that don't involve code, use the `/workspace/chat` project (a plain directory, not a git repo).
+For everyday chats that don't involve code, use the `~/workspace/chat` project (a plain directory, not a git repo).
 
 ## First-time setup
 

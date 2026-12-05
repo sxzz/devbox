@@ -4,4 +4,4 @@ set -euo pipefail
 if [[ $# -eq 0 ]]; then
   set -- fish
 fi
-exec docker exec -it --user paseo -w /workspace paseo "$@"
+exec docker exec -it --user paseo -w /home/paseo/workspace paseo "$@"

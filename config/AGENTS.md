@@ -2,11 +2,11 @@
 
 Shared by Claude Code, Codex, pi, Grok and Antigravity. Keep it agent-neutral and short: only what an agent wouldn't do right by default.
 
-Source: `config/AGENTS.md` in the devbox repo (`/workspace/devbox`). On every container start it is copied to each agent's global instructions file, overwriting them; edit the repo copy, never the copies in home. Changes take effect after `scripts/rebuild` on the host.
+Source: `config/AGENTS.md` in the devbox repo (`~/workspace/devbox`). On every container start it is copied to each agent's global instructions file, overwriting them; edit the repo copy, never the copies in home. Changes take effect after `scripts/rebuild` on the host.
 
 ## Environment
 You are running inside the devbox container, launched by Paseo.
-- Only the home directory persists (`/workspace` is a symlink to `~/workspace`); nothing else from the host is mounted.
+- Only the home directory persists; nothing else from the host is mounted. Projects live in `~/workspace` (`/home/paseo/workspace`). `/workspace` is a legacy symlink to it, kept only so older sessions keep working: always use the `~/workspace` path.
 - There is no Docker in this container. Do not try to install or start one.
 - The container is a Tailscale node (hostname `devbox`). To let me open a dev server or preview, keep it on `localhost` (no `vite --host` / `0.0.0.0`) and expose it with `tailscale serve --bg --https=<port> http://localhost:<port>`, then give me `https://devbox.beago-mine.ts.net:<port>`: HTTPS, so secure-context APIs (passkeys, clipboard, `crypto.randomUUID`) work, and any port is fine for `serve`. A server that checks the Host header must allow `devbox.beago-mine.ts.net` (Vite: `server.allowedHosts`). Turn the serve off (`tailscale serve --https=<port> off`) when the server stops. The shared Chromium reaches it on `localhost`.
 - The `tailscale` CLI controls that node. `tailscale serve --bg` gives a local port HTTPS within the tailnet (any port, tailnet only); `tailscale funnel --bg` publishes it on the internet (ports 443, 8443 or 10000 only), both at `https://devbox.beago-mine.ts.net:<port>`. Both persist across restarts, so turn them off (`... --https=<port> off`) when done. Never run `tailscale down`, `logout` or `up`: they cut my connection to Paseo. Ask before `tailscale set`.
@@ -43,7 +43,7 @@ Depends on the project. Infer which kind from the repo (published package, `"pri
 - In a public repo, never put private things (code, docs, design notes, commit messages, tests): my personal preferences, tastes or content choices, personal data, real accounts. Write them in a neutral, generic form or keep them out; history is hard to erase. Check the repo's visibility (`gh repo view --json visibility`) before writing anything personal; private repos are fine.
 
 ## Repositories
-Local clones live directly under `/workspace` (`/workspace/<repo-name>`).
+Local clones live directly under `~/workspace` (`~/workspace/<repo-name>`).
 
 Remotes:
 - `origin` is the canonical repo. In someone else's project, my fork is the remote `sxzz`. A contributor's remote added to check out their PR is named after their GitHub login.
